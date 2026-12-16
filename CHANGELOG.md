@@ -2,6 +2,11 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [2.2.3] — 2026-12-16
+### Corrigido
+- Em telas de até 1100 px, o botão “Menu” abre os oito links do cabeçalho com
+  toque ou teclado, usando HTML nativo sem JavaScript.
+
 ## [2.2.2] — 2026-11-04
 ### Alterado
 - Foto nova, com a camisa da Urban, no hero e em "Quem faz" (JPEG 400×400 embutido) e no
