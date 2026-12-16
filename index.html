@@ -229,7 +229,18 @@ h3{font-size:1.25rem;line-height:1.25;font-weight:800;letter-spacing:-.015em}
 .nav a:hover{color:var(--on-night);background:rgba(255,255,255,.08)}
 .nav .cta{white-space:nowrap;background:var(--sun);color:#061a2b;margin-left:6px}
 .nav .cta:hover{background:#ffd978;color:#061a2b}
-@media (max-width:920px){ .nav a:not(.cta){display:none} }
+.mobile-menu{display:none}
+@media (max-width:1100px){
+  /* O menu aberto acompanha a página e não cobre as seções de destino. */
+  .top{position:relative;top:auto;background:var(--night)}
+  .top .wrap{flex-wrap:wrap;gap:8px;padding-block:12px}
+  .top .wrap > .nav{display:none}
+  .mobile-menu{display:block;margin-left:auto}
+  .mobile-menu summary{width:fit-content;margin-left:auto;cursor:pointer;padding:10px 14px;border-radius:24px;background:var(--sun);color:#061a2b;font-weight:700}
+  .mobile-menu[open]{flex-basis:100%}
+  .mobile-menu .nav{display:grid;gap:4px;margin-top:8px}
+  .mobile-menu .nav a{padding:11px 14px;margin:0}
+}
 @media (max-width:420px){ .brand-txt small{display:none} }
 
 /* Hero */
@@ -484,6 +495,19 @@ footer .brand-txt small{color:var(--muted)}
       <a href="#quem">Quem faz</a>
       <a class="cta" href="#contato">Fale comigo</a>
     </nav>
+    <details class="mobile-menu">
+      <summary>Menu</summary>
+      <nav class="nav" aria-label="Seções">
+        <a href="#ferramentas">Ferramentas</a>
+        <a href="#caminhos">Caminhos</a>
+        <a href="#historia">História</a>
+        <a href="#empresas">Empresas</a>
+        <a href="/blog/">Blog</a>
+        <a href="#midia">Na mídia</a>
+        <a href="#quem">Quem faz</a>
+        <a class="cta" href="#contato">Fale comigo</a>
+      </nav>
+    </details>
   </div>
 </header>
 
