@@ -2,6 +2,10 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [Não publicado]
+
+- Oferece três atalhos por objetivo com foco de teclado visível.
+
 ## [2.2.3] — 2026-12-16
 ### Corrigido
 - Em telas de até 1100 px, o botão “Menu” abre os oito links do cabeçalho com
