@@ -16,7 +16,7 @@ RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^blog/.+ /blog/ [L,R=301]
 
 <IfModule mod_headers.c>
-  Header always set Content-Security-Policy "default-src 'none'; img-src 'self' data:; style-src 'sha256-VwDOPWoKQhQbw9F2+zjiHS2Ml+imenNBKTax2r/Wc4g=' 'sha256-NnbKyXsyY7EE9aNJOHGxmptBP48h8i2K1C97FW+NAiM='; style-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'none'; img-src 'self' data:; style-src 'sha256-I686LoAP+6iphA8vczLNIx76LyAyUUz8UrejzbVffDw=' 'sha256-8F4Kr+itOOqVfFDVr12S1Rwq1l8vaGHPoYVFzrfJVM8='; style-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
   Header always set Referrer-Policy "no-referrer"
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "DENY"

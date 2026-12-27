@@ -5,6 +5,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ## [Não publicado]
 
 ### Prévia de identidade visual
+- Alinha página inicial, ilustração, blog e imagem social aos azuis do logotipo nos dois temas. Atualiza hashes de CSS na política de segurança.
 - Marca inspirada nos dois perfis e balões azuis da identidade anterior, ilustração vetorial, nova abertura, atalhos e imagem de compartilhamento.
 - Aplica a identidade ao gerador do blog e às 23 edições, com temas claro e escuro.
 - Restringe estilos aos hashes SHA-256 da página inicial e do blog na CSP e remove atributos de estilo.
