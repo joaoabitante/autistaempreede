@@ -4,6 +4,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não publicado]
 
+### Prévia de identidade visual
+- Marca com balões e infinito, ilustração vetorial, nova abertura, atalhos e imagem de compartilhamento.
+- Aplica a identidade ao gerador do blog e às 23 edições, com temas claro e escuro.
+- Restringe estilos aos hashes SHA-256 da página inicial e do blog na CSP e remove atributos de estilo.
+
 - Oferece três atalhos por objetivo com foco de teclado visível.
 
 ### Corrigido

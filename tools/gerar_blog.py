@@ -270,6 +270,42 @@ main{padding-block:56px 80px}
 footer{padding-block:40px 56px;color:var(--muted);font-size:.93rem;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:center}
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}.card{transition:transform .2s ease}.card:hover{transform:translateY(-3px)}}
+/* Identidade Autista Empreende */
+:root{--brand:#00695d;--ink:#123b3e;--muted:#435f60;--bg:#fffaf0;--surface:#fffefa;--surface-2:#edf5ed;--line:#c8dbd3;--brand-soft:#d7eee3;--night:#103b3e;--night-2:#16474a;--night-3:#215658;--blue:#51ac9d;--cyan:#9ce3cd;--sun:#ffc25e;--on-night:#fffaf0;--on-night-muted:#c3e2db;--shadow:none;--r:18px}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]){--bg:#0b2124;--ink:#fff8eb;--muted:#b8d3ce;--surface:#123033;--surface-2:#0f292b;--brand:#93e3cb;--brand-soft:#194646;--line:#365d5e;--night:#071d20}
+}
+body{overflow-wrap:anywhere}
+.top{background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:none}
+.top .wrap{min-height:80px}
+.top .brand,.top .nav a{color:var(--ink)}
+.brand{gap:9px}
+.brand-mark{padding:0;background:none;width:51px;height:auto}
+.brand-txt b{text-transform:none;letter-spacing:-.045em;font-size:1.27rem;font-weight:800}
+.brand-txt small{display:none}
+.top .nav a{font-weight:600;padding:10px 11px;font-size:.92rem}
+.top .nav a:hover,.top .nav a[aria-current]{background:var(--brand-soft);color:var(--brand)}
+.top .nav .cta,.top .mobile-menu summary,.hero .btn.sun{background:var(--brand);color:var(--brand-ink);padding:12px 20px;box-shadow:none;border:0}
+.top .nav .cta:hover,.hero .btn.sun:hover{background:var(--ink);color:var(--bg)}
+.hero:before,.band.night:before,.tile.big:after,.hero:after{display:none}
+.eyebrow:before{background:#ee8957;width:26px;height:4px}
+h1,h2,.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.047em;line-height:1.08}
+.hl{color:var(--brand);background:none;padding:0}
+.night .hl{color:var(--cyan)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:4px;box-shadow:0 0 0 4px var(--bg)}
+a:hover{text-underline-offset:4px}
+@media(max-width:1100px){.top .wrap{min-height:68px}}
+@media(max-width:700px){
+ .top .wrap{gap:6px;flex-wrap:wrap}
+ .brand-mark{width:38px}
+ .brand-txt b{font-size:1.06rem}
+ .top .mobile-menu summary,.top .nav .cta{padding:10px 13px;font-size:.9rem}
+ .top .brand{gap:5px}
+}
+@media(max-width:365px){.brand-txt{max-width:104px}.brand-txt b{font-size:1rem}}
+@media(prefers-contrast:more){:root{--muted:var(--ink);--line:var(--ink)}}
+.mais .btns{margin-top:24px}a.eyebrow{text-decoration:none}
+@media(max-width:740px){.top .nav a:not(.cta){display:none}}
 """
 
 HEAD = """<!DOCTYPE html>
@@ -279,7 +315,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#061a2b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'sha256-VwDOPWoKQhQbw9F2+zjiHS2Ml+imenNBKTax2r/Wc4g=' 'sha256-NnbKyXsyY7EE9aNJOHGxmptBP48h8i2K1C97FW+NAiM='; style-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="index, follow">
 <title>{title}</title>
@@ -382,7 +418,7 @@ def pagina_artigo(a, todos, fav, marca):
                   % esc(a["linkedin"]))
     corpo = """<section class="hero">
   <div class="wrap">
-    <a class="eyebrow" href="/blog/#%s" style="text-decoration:none">%s</a>
+    <a class="eyebrow" href="/blog/#%s">%s</a>
     <h1>%s</h1>
     <div class="meta"><span><time datetime="%s">%s</time></span><span>%d min de leitura</span><span>João Carlos Bueno Abitante</span></div>
   </div>
@@ -396,7 +432,7 @@ def pagina_artigo(a, todos, fav, marca):
     <span class="eyebrow">Continue lendo</span>
     <h2 id="t-mais">Mais do blog</h2>
     <div class="grid">%s</div>
-    <div class="btns" style="margin-top:24px"><a class="btn" href="/blog/">Ver todos os artigos</a></div>
+    <div class="btns"><a class="btn" href="/blog/">Ver todos os artigos</a></div>
   </section>
 </main>
 """ % (a["tema"], esc(tema), esc(a["titulo"]), a["data"], data_br(a["data"]), a["minutos"], a["corpo"], origem,

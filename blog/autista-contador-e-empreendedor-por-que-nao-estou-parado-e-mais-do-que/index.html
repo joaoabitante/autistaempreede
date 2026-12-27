@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#061a2b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'sha256-VwDOPWoKQhQbw9F2+zjiHS2Ml+imenNBKTax2r/Wc4g=' 'sha256-NnbKyXsyY7EE9aNJOHGxmptBP48h8i2K1C97FW+NAiM='; style-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="index, follow">
 <title>Autista, contador e empreendedor: por que &quot;não estou parado&quot; é mais do que uma frase de efeito | Autista Empreende</title>
 <meta name="description" content="Sou João Carlos Bueno Abitante, contador CRC-SP 320961/O-4, pós-graduado em Controladoria pela FECAP, com mais de dez anos de mesa, prazo e cliente. Também sou autista — e é sobre essa combinação que…">
 <meta name="author" content="João Carlos Bueno Abitante">
 <link rel="canonical" href="https://autistaempreende.com.br/blog/autista-contador-e-empreendedor-por-que-nao-estou-parado-e-mais-do-que/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 124 124%22%3E%3Crect x=%22-2%22 width=%22124%22 height=%22124%22 rx=%2228%22 fill=%22#c9e8fb%22/%3E%3Cg transform=%22translate(0 10)%22%3E%3Cg stroke=%22#0b4a6f%22 stroke-width=%223%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cg id=%22f%22 transform=%22translate(-6 0)%22%3E%3Cpath fill=%22#fff%22 d=%22M22 101 L23 90 C14 84 9 74 9 64 C9 47 21 37 36 37 C49 37 57 45 58 56 C58 59 57 61 58 63 L62 69 C63 71 61 72 59 72 L59 75 L57 77 L58 79 C58 81 57 82 55 82 L54 84 C54 86 52 87 50 87 L46 87 L46 101 Z%22/%3E%3C/g%3E%3Cuse href=%22#f%22 transform=%22translate(120 0) scale(-1 1)%22/%3E%3Cpath fill=%22#5fa8db%22 d=%22M66 30 C56 28 50 21 50 15 C50 7 59 2 70 2 C81 2 90 7 90 15 C90 23 82 29 72 29 L73 36 Z%22/%3E%3Cpath fill=%22#8fd0f3%22 d=%22M46 40 L45 34 C37 33 32 29 32 23 C32 17 39 12 47 12 C55 12 62 17 62 23 C62 29 56 33 49 34 Z%22/%3E%3Cg fill=%22#0b4a6f%22 stroke=%22none%22%3E%3Ccircle cx=%2241%22 cy=%2223%22 r=%221.8%22/%3E%3Ccircle cx=%2247%22 cy=%2223%22 r=%221.8%22/%3E%3Ccircle cx=%2253%22 cy=%2223%22 r=%221.8%22/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2058%22%3E%3Cpath%20fill%3D%22%23ff9b65%22%20d%3D%22M40%2013a21%2021%200%200%201%2018%2033l3%2010-13-4a21%2021%200%201%201-8-39Z%22/%3E%3Cpath%20fill%3D%22%23007566%22%20stroke%3D%22%23fffaf0%22%20stroke-width%3D%223%22%20d%3D%22M25%202a22%2022%200%201%201-9%2042L3%2048l4-13A22%2022%200%200%201%2025%202Z%22/%3E%3Cpath%20stroke%3D%22%23fffaf0%22%20fill%3D%22none%22%20stroke-width%3D%223.8%22%20d%3D%22M12%2024c0-16%2026%2016%2026%200S12%2040%2012%2024Z%22/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Autista Empreende">
@@ -143,6 +143,42 @@ main{padding-block:56px 80px}
 footer{padding-block:40px 56px;color:var(--muted);font-size:.93rem;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:center}
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}.card{transition:transform .2s ease}.card:hover{transform:translateY(-3px)}}
+/* Identidade Autista Empreende */
+:root{--brand:#00695d;--ink:#123b3e;--muted:#435f60;--bg:#fffaf0;--surface:#fffefa;--surface-2:#edf5ed;--line:#c8dbd3;--brand-soft:#d7eee3;--night:#103b3e;--night-2:#16474a;--night-3:#215658;--blue:#51ac9d;--cyan:#9ce3cd;--sun:#ffc25e;--on-night:#fffaf0;--on-night-muted:#c3e2db;--shadow:none;--r:18px}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]){--bg:#0b2124;--ink:#fff8eb;--muted:#b8d3ce;--surface:#123033;--surface-2:#0f292b;--brand:#93e3cb;--brand-soft:#194646;--line:#365d5e;--night:#071d20}
+}
+body{overflow-wrap:anywhere}
+.top{background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:none}
+.top .wrap{min-height:80px}
+.top .brand,.top .nav a{color:var(--ink)}
+.brand{gap:9px}
+.brand-mark{padding:0;background:none;width:51px;height:auto}
+.brand-txt b{text-transform:none;letter-spacing:-.045em;font-size:1.27rem;font-weight:800}
+.brand-txt small{display:none}
+.top .nav a{font-weight:600;padding:10px 11px;font-size:.92rem}
+.top .nav a:hover,.top .nav a[aria-current]{background:var(--brand-soft);color:var(--brand)}
+.top .nav .cta,.top .mobile-menu summary,.hero .btn.sun{background:var(--brand);color:var(--brand-ink);padding:12px 20px;box-shadow:none;border:0}
+.top .nav .cta:hover,.hero .btn.sun:hover{background:var(--ink);color:var(--bg)}
+.hero:before,.band.night:before,.tile.big:after,.hero:after{display:none}
+.eyebrow:before{background:#ee8957;width:26px;height:4px}
+h1,h2,.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.047em;line-height:1.08}
+.hl{color:var(--brand);background:none;padding:0}
+.night .hl{color:var(--cyan)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:4px;box-shadow:0 0 0 4px var(--bg)}
+a:hover{text-underline-offset:4px}
+@media(max-width:1100px){.top .wrap{min-height:68px}}
+@media(max-width:700px){
+ .top .wrap{gap:6px;flex-wrap:wrap}
+ .brand-mark{width:38px}
+ .brand-txt b{font-size:1.06rem}
+ .top .mobile-menu summary,.top .nav .cta{padding:10px 13px;font-size:.9rem}
+ .top .brand{gap:5px}
+}
+@media(max-width:365px){.brand-txt{max-width:104px}.brand-txt b{font-size:1rem}}
+@media(prefers-contrast:more){:root{--muted:var(--ink);--line:var(--ink)}}
+.mais .btns{margin-top:24px}a.eyebrow{text-decoration:none}
+@media(max-width:740px){.top .nav a:not(.cta){display:none}}
 </style>
 </head>
 <body>
@@ -150,7 +186,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Autista Empreende — página inicial">
-      <span class="brand-mark"><svg viewBox="-2 0 124 104" aria-hidden="true" focusable="false"><g stroke="#0b4a6f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g id="mb" transform="translate(-6 0)"><path fill="#fff" d="M22 101 L23 90 C14 84 9 74 9 64 C9 47 21 37 36 37 C49 37 57 45 58 56 C58 59 57 61 58 63 L62 69 C63 71 61 72 59 72 L59 75 L57 77 L58 79 C58 81 57 82 55 82 L54 84 C54 86 52 87 50 87 L46 87 L46 101 Z"/></g><use href="#mb" transform="translate(120 0) scale(-1 1)"/><path fill="#5fa8db" d="M66 30 C56 28 50 21 50 15 C50 7 59 2 70 2 C81 2 90 7 90 15 C90 23 82 29 72 29 L73 36 Z"/><path fill="#8fd0f3" d="M46 40 L45 34 C37 33 32 29 32 23 C32 17 39 12 47 12 C55 12 62 17 62 23 C62 29 56 33 49 34 Z"/><g fill="#0b4a6f" stroke="none"><circle cx="41" cy="23" r="1.8"/><circle cx="47" cy="23" r="1.8"/><circle cx="53" cy="23" r="1.8"/></g></g></svg></span>
+      <span class="brand-mark"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 58"><path fill="#ff9b65" d="M40 13a21 21 0 0 1 18 33l3 10-13-4a21 21 0 1 1-8-39Z"/><path fill="#007566" stroke="#fffaf0" stroke-width="3" d="M25 2a22 22 0 1 1-9 42L3 48l4-13A22 22 0 0 1 25 2Z"/><path stroke="#fffaf0" fill="none" stroke-width="3.8" d="M12 24c0-16 26 16 26 0S12 40 12 24Z"/></svg></span>
       <span class="brand-txt"><b>Autista Empreende</b><small>Interação e empreendedorismo</small></span>
     </a>
     <nav class="nav" aria-label="Site">
@@ -163,7 +199,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
 </header>
 <section class="hero">
   <div class="wrap">
-    <a class="eyebrow" href="/blog/#autismo" style="text-decoration:none">Autismo, carreira e inclusão</a>
+    <a class="eyebrow" href="/blog/#autismo">Autismo, carreira e inclusão</a>
     <h1>Autista, contador e empreendedor: por que &quot;não estou parado&quot; é mais do que uma frase de efeito</h1>
     <div class="meta"><span><time datetime="2026-07-10">10 de julho de 2026</time></span><span>3 min de leitura</span><span>João Carlos Bueno Abitante</span></div>
   </div>
@@ -177,7 +213,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
     <span class="eyebrow">Continue lendo</span>
     <h2 id="t-mais">Mais do blog</h2>
     <div class="grid"><a class="card" href="/blog/eu-parei-de-explicar-que-sou-capaz-e-comecei-a-publicar-o-que-eu-faco/"><time datetime="2026-08-05">5 de agosto de 2026</time><h3>Eu parei de explicar que sou capaz e comecei a publicar o que eu faço</h3><p>No dia 3 de agosto recebi o sim. Hoje, dia 5, começo como Analista Financeiro na Caldeira OTC. Entre uma coisa e outra tem uma década de trabalho e dois meses publicando tudo. Sou contador, CRC-SP…</p><span class="go">Ler · 5 min</span></a><a class="card" href="/blog/carta-aberta-a-sociedade-brasileira-compromisso-nacional-pela/"><time datetime="2026-03-31">31 de março de 2026</time><h3>Carta Aberta à Sociedade Brasileira - Compromisso Nacional pela Contratação da Pessoa com Autismo</h3><p>À sociedade brasileira, aos empresários, aos empreendedores, aos gestores públicos, às famílias e a todos que acreditam que liberdade e dignidade são inseparáveis: Vivemos em um país de talentos…</p><span class="go">Ler · 1 min</span></a><a class="card" href="/blog/o-intraempreendedor-que-o-mercado-nao-sabe-que-esta-procurando/"><time datetime="2026-03-25">25 de março de 2026</time><h3>O intraempreendedor que o mercado não sabe que está procurando</h3><p>Por que empresas inteligentes deveriam disputar profissionais autistas — e não apenas acomodá-los O desperdício silencioso Há um paradoxo que o mercado de trabalho brasileiro ainda não resolveu.…</p><span class="go">Ler · 8 min</span></a></div>
-    <div class="btns" style="margin-top:24px"><a class="btn" href="/blog/">Ver todos os artigos</a></div>
+    <div class="btns"><a class="btn" href="/blog/">Ver todos os artigos</a></div>
   </section>
 </main>
 <footer>
