@@ -422,6 +422,33 @@ def card(a, nivel="h3"):
             % (a["slug"], a["data"], data_br(a["data"]), nivel, esc(a["titulo"]), nivel, esc(a["resumo"]), a["minutos"]))
 
 
+def links_descritivos(corpo):
+    """Aplica rótulos editoriais aos endereços crus da newsletter original."""
+    fontes = {
+        "https://www.douradosnews.com.br/noticias/brasil/banco-central-regula-prestadoras-de-criptoativos-impactos-para-o/1278443/": "Análise do Dourados News sobre impactos para investidores",
+        "https://www.matera.com/br/blog/spsavs-nova-regulacao-bc-psav-vasps/": "Análise da Matera sobre a regulação de ativos virtuais",
+        "https://vaas.com.br/blog/regulacao-exchanges-autorizacao-banco-central-2026/": "Guia da Vaas sobre autorização de exchanges",
+        "https://cnbsp.org.br/2025/11/11/valor-investe-banco-central-publica-regras-para-o-mercado-de-criptoativos-no-brasil-entenda-o-que-muda/": "Matéria do Valor Investe republicada pelo CNB/SP",
+        "https://www.youtube.com/watch?v=cT57lwqQR-4&t=17s": "Vídeo de João sobre o futuro dos consoles",
+    }
+    def trocar(m):
+        url = html.unescape(m[2])
+        if html.unescape(re.sub(r"<[^>]+>", "", m[3])) != url:
+            return m[0]
+        if url == "https://joaoabitante.github.io/mundialTAX/":
+            return ('<a href="https://mundo.elisaofiscal.net/" target="_blank" '
+                    'rel="noopener noreferrer">Explorar o mapa tributário</a>')
+        texto = fontes.get(url)
+        return m[1] + texto + "</a>" if texto else m[0]
+
+    for nome, slug in (("KYC AML Lite Brasil", "aprendasobrekyc"), ("CNAE + Fator R Brasil", "fatorreferencial")):
+        url = "https://joaoabitante.github.io/" + slug + "/"
+        trecho = ('<em>— ' + nome + ': </em><a href="' + url +
+                  '" target="_blank" rel="noopener noreferrer"><em>' + url + '</em></a>')
+        corpo = corpo.replace(trecho, "<em>— " + nome + "</em>")
+    return re.sub(r'(<a href="([^"]+)"[^>]*>)(.*?)</a>', trocar, corpo, flags=re.S)
+
+
 def pagina_artigo(a, todos, fav, marca):
     url = "%s/blog/%s/" % (SITE, a["slug"])
     tema = dict(TEMAS)[a["tema"]]
@@ -478,7 +505,7 @@ def pagina_artigo(a, todos, fav, marca):
     <div class="btns"><a class="btn" href="/blog/">Ver todos os artigos</a></div>
   </section>
 </main>
-""" % (a["tema"], esc(tema), esc(a["titulo"]), a["data"], data_br(a["data"]), a["minutos"], a["corpo"], origem,
+""" % (a["tema"], esc(tema), esc(a["titulo"]), a["data"], data_br(a["data"]), a["minutos"], links_descritivos(a["corpo"]), origem,
        "".join(card(x) for x in relacionados))
     return h + corpo + FOOT
 

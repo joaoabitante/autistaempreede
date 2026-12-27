@@ -4,6 +4,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não publicado]
 
+## [3.0.2] — 2026-12-27
+- Substitui URLs usadas como texto de link por descrições em três artigos. Atualiza o endereço do Mapa Tributário Global e mantém em texto as duas referências a projetos com links indisponíveis.
+
 ## [3.0.1] — 2026-12-27
 - Permite ao Lighthouse consultar o robots.txt pelo caminho HTTPS oficial na CSP das 25 páginas. Mantém os bloqueios de scripts, objetos, formulários e origens externas em connect-src.
 
