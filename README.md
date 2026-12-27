@@ -46,3 +46,6 @@ Enviar só os arquivos do site: `index.html`, `og-image.png`, `logo.svg`,
    colocar o título em `EXCLUIR` no gerador. Edição nova cai no tema "vida" até ser
    mapeada em `TEMA_POR_TITULO`.
 5. Atualizar `sitemap.xml`, `llms.txt` e a seção "Do blog" da página inicial; commit.
+
+## Estilos e segurança
+Os blocos de estilo da página inicial e do blog são autorizados por SHA-256. Ao mudar o CSS, atualize os hashes com python tools/atualizar_csp.py depois de gerar as páginas. Teste as páginas em HTTP local com os cabeçalhos da hospedagem antes da publicação.

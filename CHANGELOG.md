@@ -4,6 +4,21 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não publicado]
 
+## [3.0.0] — 2026-12-27
+
+- Restringe o acesso aos arquivos internos da hospedagem e à cópia antiga aninhada.
+
+### Auditoria local
+- Mantém a navegação completa do blog em telas estreitas e deixa margem nos destinos de teclado.
+- Usa WebP na foto do autor, com carregamento tardio. Revalida HTML para manter estilos e CSP sincronizados.
+- Restringe links importados, protege a serialização de JSON-LD e explicita o bloqueio de scripts. Atualiza quatro links para HTTPS.
+
+### Prévia de identidade visual
+- Alinha página inicial, ilustração, blog e imagem social aos azuis do logotipo nos dois temas. Atualiza hashes de CSS na política de segurança.
+- Marca inspirada nos dois perfis e balões azuis da identidade anterior, ilustração vetorial, nova abertura, atalhos e imagem de compartilhamento.
+- Aplica a identidade ao gerador do blog e às 23 edições, com temas claro e escuro.
+- Restringe estilos aos hashes SHA-256 da página inicial e do blog na CSP e remove atributos de estilo.
+
 - Oferece três atalhos por objetivo com foco de teclado visível.
 
 ### Corrigido

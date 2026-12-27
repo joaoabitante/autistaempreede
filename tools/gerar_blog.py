@@ -17,6 +17,7 @@ import os
 import re
 import sys
 import unicodedata
+from urllib.parse import urlsplit
 from html.parser import HTMLParser
 
 SITE = "https://autistaempreende.com.br"
@@ -68,6 +69,28 @@ PERMITIDAS = {"p", "h2", "h3", "h4", "ul", "ol", "li", "strong", "em", "b", "i",
 DESCARTAR_COM_CONTEUDO = {"figure", "script", "style", "iframe", "img", "svg"}
 
 
+def link_seguro(valor, *, original=False):
+    """Restringe os links da exportação antes de montar o HTML."""
+    if not valor or any(c.isspace() or ord(c) < 32 or c == "\\" for c in valor):
+        return ""
+    try:
+        url = urlsplit(valor)
+        if not url.hostname or url.username is not None or url.password is not None or url.port is not None:
+            return ""
+    except ValueError:
+        return ""
+    if original and url.hostname not in {"linkedin.com", "www.linkedin.com", "br.linkedin.com"}:
+        return ""
+    if url.scheme == "http" and url.hostname in {"joao.abitante.net", "kyc.contbit.tax", "contabilidade.net"}:
+        return url._replace(scheme="https").geturl()
+    return valor if url.scheme == "https" else ""
+
+
+def dados_jsonld(dados):
+    """Mantém o conteúdo importado dentro do bloco de dados estruturados."""
+    return json.dumps(dados, ensure_ascii=False, indent=2).replace("<", "\\u003c")
+
+
 class Limpador(HTMLParser):
     """Mantém só tags seguras; links só http(s), abrindo em nova aba."""
 
@@ -84,8 +107,8 @@ class Limpador(HTMLParser):
         if self.pular or tag not in PERMITIDAS:
             return
         if tag == "a":
-            href = dict(attrs).get("href", "") or ""
-            if href.startswith(("http://", "https://")):
+            href = link_seguro(dict(attrs).get("href", ""))
+            if href:
                 self.out.append('<a href="%s" target="_blank" rel="noopener noreferrer">' % html.escape(href, quote=True))
             else:
                 self.out.append("<a>")
@@ -170,7 +193,7 @@ def ler(pasta):
             "slug": slugify(titulo),
             "data": pub.group(1),
             "hora": pub.group(2),
-            "linkedin": link.group(1) if link else "",
+            "linkedin": link_seguro(html.unescape(link.group(1)), original=True) if link else "",
             "corpo": corpo,
             "resumo": resumo,
             "minutos": max(1, round(palavras / 200)),
@@ -191,7 +214,7 @@ CSS = """
 :root{
   --bg:#f4f8fc;--surface:#ffffff;--surface-2:#e8f2fa;--ink:#0a2236;--muted:#4a6278;--line:#d6e3ee;
   --brand:#0b4a6f;--brand-ink:#ffffff;--brand-soft:#d7ebf9;--blue:#5fa8db;--cyan:#8fd0f3;--sky:#c9e8fb;
-  --sun:#ffcf5c;--night:#061a2b;--night-2:#0b2840;--on-night:#eaf4fb;--on-night-muted:#a3c0d6;--focus:#e0701c;
+  --accent:#a3e0fa;--night:#061a2b;--night-2:#0b2840;--on-night:#eaf4fb;--on-night-muted:#a3c0d6;--focus:#e0701c;
   --shadow:0 1px 2px rgba(6,26,43,.06),0 18px 40px -18px rgba(6,26,43,.28);--maxw:1180px;
   --font:system-ui,-apple-system,"Segoe UI Variable Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
@@ -207,7 +230,7 @@ CSS = """
 body{font-family:var(--font);font-size:1.0625rem;line-height:1.7;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 a{color:var(--brand);text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
-.skip{position:absolute;left:-9999px;top:0;background:var(--sun);color:#061a2b;padding:10px 16px;z-index:60;font-weight:700}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#061a2b;padding:10px 16px;z-index:60;font-weight:700}
 .skip:focus{left:0}
 .wrap{max-width:var(--maxw);margin:0 auto;padding-inline:20px}
 h1,h2,h3{text-wrap:balance;letter-spacing:-.025em;line-height:1.15}
@@ -222,12 +245,12 @@ h1,h2,h3{text-wrap:balance;letter-spacing:-.025em;line-height:1.15}
 .nav{display:flex;align-items:center;gap:4px}
 .nav a{color:var(--on-night-muted);text-decoration:none;font-size:.94rem;font-weight:600;padding:8px 13px;border-radius:999px;white-space:nowrap}
 .nav a:hover,.nav a[aria-current]{color:var(--on-night);background:rgba(255,255,255,.08)}
-.nav .cta{background:var(--sun);color:#061a2b}
-@media (max-width:640px){.nav a:not(.cta){display:none}.brand-txt small{display:none}}
+.nav .cta{background:var(--accent);color:#061a2b}
+
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brand)}
-.eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--sun))}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--accent))}
 .hero{background:var(--night);color:var(--on-night);position:relative;overflow:hidden;isolation:isolate;padding-block:64px 72px}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 80% at 90% 0%,rgba(95,168,219,.4),transparent 60%),radial-gradient(35% 50% at 0% 100%,rgba(255,207,92,.12),transparent 60%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 80% at 90% 0%,rgba(88,168,223,.4),transparent 60%),radial-gradient(35% 50% at 0% 100%,rgba(88,168,223,.12),transparent 60%)}
 .hero .eyebrow{color:var(--cyan)}
 .hero h1{color:var(--on-night);font-size:clamp(2rem,5vw,3.4rem);font-weight:900;margin-top:14px;max-width:24ch}
 .hero p{color:var(--on-night-muted);max-width:62ch;margin-top:16px;font-size:1.12rem}
@@ -235,7 +258,7 @@ h1,h2,h3{text-wrap:balance;letter-spacing:-.025em;line-height:1.15}
 .meta span{display:inline-flex;align-items:center;gap:8px}
 .chip{display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.06em;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:var(--on-night);text-decoration:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chips a:hover{border-color:var(--sun)}
+.chips a:hover{border-color:var(--accent)}
 main{padding-block:56px 80px}
 .post{max-width:720px;margin:0 auto;padding-inline:20px;font-family:var(--serif);font-size:1.18rem;line-height:1.8}
 .post p,.post ul,.post ol,.post blockquote{margin-bottom:1.15em}
@@ -244,7 +267,7 @@ main{padding-block:56px 80px}
 .post h3{font-size:1.28rem}
 .post ul,.post ol{padding-left:1.3em}
 .post li{margin-bottom:.4em}
-.post blockquote{border-left:4px solid var(--sun);padding:.2em 0 .2em 1em;color:var(--muted);font-style:italic}
+.post blockquote{border-left:4px solid var(--accent);padding:.2em 0 .2em 1em;color:var(--muted);font-style:italic}
 .post hr{border:0;height:1px;background:var(--line);margin:2em 0}
 .post a{overflow-wrap:anywhere}
 .origem{max-width:720px;margin:40px auto 0;padding:22px 24px;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow);display:grid;gap:12px;margin-inline:auto}
@@ -270,6 +293,62 @@ main{padding-block:56px 80px}
 footer{padding-block:40px 56px;color:var(--muted);font-size:.93rem;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:center}
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}.card{transition:transform .2s ease}.card:hover{transform:translateY(-3px)}}
+/* Identidade Autista Empreende */
+:root{--brand:#0b4a6f;--ink:#092f50;--muted:#385773;--bg:#f5faff;--surface:#ffffff;--surface-2:#e7f3fd;--line:#c6deef;--brand-soft:#d9efff;--night:#082f50;--night-2:#103c60;--night-3:#14476d;--blue:#58a8df;--cyan:#a3e0fa;--accent:#a3e0fa;--on-night:#f5faff;--on-night-muted:#cae5fb;--shadow:none;--r:18px}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]){--bg:#07192a;--ink:#f1f9ff;--muted:#bed8ed;--surface:#0e2941;--surface-2:#0b2136;--brand:#a3e0fa;--brand-soft:#143a58;--line:#315575;--night:#061627}
+}
+body{overflow-wrap:anywhere}
+.top{background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:none}
+.top .wrap{min-height:80px}
+.top .brand{color:var(--brand)}
+.top .nav a{color:var(--ink)}
+.brand{gap:9px}
+.brand-mark{padding:0;background:none;width:51px;height:auto}
+.brand-txt b{text-transform:none;letter-spacing:-.045em;font-size:1.27rem;font-weight:800}
+.brand-txt small{display:none}
+.top .nav a{font-weight:600;padding:10px 11px;font-size:.92rem}
+.top .nav a:hover,.top .nav a[aria-current]{background:var(--brand-soft);color:var(--brand)}
+.top .nav .cta,.top .mobile-menu summary,.hero .btn.sun{background:var(--brand);color:var(--brand-ink);padding:12px 20px;box-shadow:none;border:0}
+.top .nav .cta:hover,.hero .btn.sun:hover{background:var(--ink);color:var(--bg)}
+.hero:before,.band.night:before,.tile.big:after,.hero:after{display:none}
+.eyebrow:before{background:#58a8df;width:26px;height:4px}
+h1,h2,.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.047em;line-height:1.08}
+.hl{color:var(--brand);background:none;padding:0}
+.night .hl{color:var(--cyan)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:4px;box-shadow:0 0 0 4px var(--bg)}
+a:hover{text-underline-offset:4px}
+@media(max-width:1100px){.top .wrap{min-height:68px}}
+@media(max-width:700px){
+ .top .wrap{gap:6px;flex-wrap:wrap}
+ .brand-mark{width:38px}
+ .brand-txt b{font-size:1.06rem}
+ .top .mobile-menu summary,.top .nav .cta{padding:10px 13px;font-size:.9rem}
+ .top .brand{gap:5px}
+}
+@media(max-width:365px){.brand-txt{max-width:104px}.brand-txt b{font-size:1rem}}
+@media(prefers-contrast:more){:root{--muted:var(--ink);--line:var(--ink)}}
+.mais .btns{margin-top:24px}a.eyebrow{text-decoration:none}
+
+@media (forced-colors:active){
+ .points li::before,.points li:last-child::before{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText}
+ :focus-visible{outline:3px solid Highlight}
+}
+@media (max-height:480px){header.top{position:relative;top:auto}}
+html{scroll-padding-top:96px}
+@media(max-width:800px){
+ html{scroll-padding-top:12px}
+ .top{position:relative}
+ .top .wrap{display:grid;grid-template-columns:1fr;gap:8px;padding-block:12px}
+ .top .brand{justify-self:start}
+ .top .brand-txt{max-width:none}
+ .top .nav{display:flex;flex-wrap:wrap;gap:4px;justify-content:space-between}
+ .top .nav a,.top .nav .cta{display:flex;justify-content:center;align-items:center;min-height:44px;padding:8px 10px;font-size:.93rem}
+}
+@media(max-width:440px){
+ .top .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .top .nav a{white-space:normal;text-align:center}
+}
 """
 
 HEAD = """<!DOCTYPE html>
@@ -279,7 +358,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#061a2b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; img-src 'self' data:; style-src 'sha256-8ZlE61HscKGf5XyqDRxMT93awHFYYJuMX9s+d+C2XoA=' 'sha256-0aTVzKcwuL+/eAa4MNUsStvqMwzDpwpZ6kMJQbt+JI0='; style-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="index, follow">
 <title>{title}</title>
@@ -370,7 +449,7 @@ def pagina_artigo(a, todos, fav, marca):
         relacionados += [x for x in todos if x is not a and x not in relacionados][:3 - len(relacionados)]
     h = HEAD.format(
         title=esc(a["titulo"] + " | Autista Empreende"), desc=esc(a["resumo"]), url=url, fav=fav,
-        ogtype="article", ogtitle=esc(a["titulo"]), site=SITE, ld=json.dumps(ld, ensure_ascii=False, indent=2),
+        ogtype="article", ogtitle=esc(a["titulo"]), site=SITE, ld=dados_jsonld(ld),
         css=CSS, marca=marca, blogcur="",
         extra='<meta property="article:published_time" content="%sT%s:00-03:00">\n' % (a["data"], a["hora"]))
     origem = ""
@@ -382,7 +461,7 @@ def pagina_artigo(a, todos, fav, marca):
                   % esc(a["linkedin"]))
     corpo = """<section class="hero">
   <div class="wrap">
-    <a class="eyebrow" href="/blog/#%s" style="text-decoration:none">%s</a>
+    <a class="eyebrow" href="/blog/#%s">%s</a>
     <h1>%s</h1>
     <div class="meta"><span><time datetime="%s">%s</time></span><span>%d min de leitura</span><span>João Carlos Bueno Abitante</span></div>
   </div>
@@ -396,7 +475,7 @@ def pagina_artigo(a, todos, fav, marca):
     <span class="eyebrow">Continue lendo</span>
     <h2 id="t-mais">Mais do blog</h2>
     <div class="grid">%s</div>
-    <div class="btns" style="margin-top:24px"><a class="btn" href="/blog/">Ver todos os artigos</a></div>
+    <div class="btns"><a class="btn" href="/blog/">Ver todos os artigos</a></div>
   </section>
 </main>
 """ % (a["tema"], esc(tema), esc(a["titulo"]), a["data"], data_br(a["data"]), a["minutos"], a["corpo"], origem,
@@ -416,7 +495,7 @@ def pagina_indice(todos, fav, marca):
     }
     desc = "Textos da newsletter Autista Empreende, de João Carlos Bueno Abitante: autismo e carreira, contabilidade, compliance, cripto e vida."
     h = HEAD.format(title="Blog | Autista Empreende", desc=esc(desc), url=url, fav=fav, ogtype="website",
-                    ogtitle="Blog do Autista Empreende", site=SITE, ld=json.dumps(ld, ensure_ascii=False, indent=2),
+                    ogtitle="Blog do Autista Empreende", site=SITE, ld=dados_jsonld(ld),
                     css=CSS, marca=marca, blogcur=' aria-current="page"', extra="")
     chips = "".join('<a class="chip" href="#%s">%s</a>' % (k, esc(n)) for k, n in TEMAS
                     if any(a["tema"] == k for a in todos))
@@ -448,7 +527,8 @@ def main():
     pasta, raiz = sys.argv[1], sys.argv[2]
     todos = ler(pasta)
     slugs = [a["slug"] for a in todos]
-    assert len(slugs) == len(set(slugs)), "slug repetido"
+    if not slugs or not all(slugs) or len(slugs) != len(set(slugs)):
+        raise ValueError("Exportação vazia ou identificador de artigo inválido ou repetido")
     fav, marca = ativos(raiz)
     marca = re.sub(r'id="m\w"', 'id="mb"', marca).replace('href="#ma"', 'href="#mb"')
     blog = os.path.join(raiz, "blog")
