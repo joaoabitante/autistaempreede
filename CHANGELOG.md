@@ -4,6 +4,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não publicado]
 
+### Auditoria local
+- Mantém a navegação completa do blog em telas estreitas e deixa margem nos destinos de teclado.
+- Usa WebP na foto do autor, com carregamento tardio. Revalida HTML para manter estilos e CSP sincronizados.
+- Restringe links importados, protege a serialização de JSON-LD e explicita o bloqueio de scripts. Atualiza quatro links para HTTPS.
+
 ### Prévia de identidade visual
 - Alinha página inicial, ilustração, blog e imagem social aos azuis do logotipo nos dois temas. Atualiza hashes de CSS na política de segurança.
 - Marca inspirada nos dois perfis e balões azuis da identidade anterior, ilustração vetorial, nova abertura, atalhos e imagem de compartilhamento.

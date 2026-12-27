@@ -17,6 +17,7 @@ import os
 import re
 import sys
 import unicodedata
+from urllib.parse import urlsplit
 from html.parser import HTMLParser
 
 SITE = "https://autistaempreende.com.br"
@@ -68,6 +69,28 @@ PERMITIDAS = {"p", "h2", "h3", "h4", "ul", "ol", "li", "strong", "em", "b", "i",
 DESCARTAR_COM_CONTEUDO = {"figure", "script", "style", "iframe", "img", "svg"}
 
 
+def link_seguro(valor, *, original=False):
+    """Restringe os links da exportação antes de montar o HTML."""
+    if not valor or any(c.isspace() or ord(c) < 32 or c == "\\" for c in valor):
+        return ""
+    try:
+        url = urlsplit(valor)
+        if not url.hostname or url.username is not None or url.password is not None or url.port is not None:
+            return ""
+    except ValueError:
+        return ""
+    if original and url.hostname not in {"linkedin.com", "www.linkedin.com", "br.linkedin.com"}:
+        return ""
+    if url.scheme == "http" and url.hostname in {"joao.abitante.net", "kyc.contbit.tax", "contabilidade.net"}:
+        return url._replace(scheme="https").geturl()
+    return valor if url.scheme == "https" else ""
+
+
+def dados_jsonld(dados):
+    """Mantém o conteúdo importado dentro do bloco de dados estruturados."""
+    return json.dumps(dados, ensure_ascii=False, indent=2).replace("<", "\\u003c")
+
+
 class Limpador(HTMLParser):
     """Mantém só tags seguras; links só http(s), abrindo em nova aba."""
 
@@ -84,8 +107,8 @@ class Limpador(HTMLParser):
         if self.pular or tag not in PERMITIDAS:
             return
         if tag == "a":
-            href = dict(attrs).get("href", "") or ""
-            if href.startswith(("http://", "https://")):
+            href = link_seguro(dict(attrs).get("href", ""))
+            if href:
                 self.out.append('<a href="%s" target="_blank" rel="noopener noreferrer">' % html.escape(href, quote=True))
             else:
                 self.out.append("<a>")
@@ -170,7 +193,7 @@ def ler(pasta):
             "slug": slugify(titulo),
             "data": pub.group(1),
             "hora": pub.group(2),
-            "linkedin": link.group(1) if link else "",
+            "linkedin": link_seguro(html.unescape(link.group(1)), original=True) if link else "",
             "corpo": corpo,
             "resumo": resumo,
             "minutos": max(1, round(palavras / 200)),
@@ -223,7 +246,7 @@ h1,h2,h3{text-wrap:balance;letter-spacing:-.025em;line-height:1.15}
 .nav a{color:var(--on-night-muted);text-decoration:none;font-size:.94rem;font-weight:600;padding:8px 13px;border-radius:999px;white-space:nowrap}
 .nav a:hover,.nav a[aria-current]{color:var(--on-night);background:rgba(255,255,255,.08)}
 .nav .cta{background:var(--accent);color:#061a2b}
-@media (max-width:640px){.nav a:not(.cta){display:none}.brand-txt small{display:none}}
+
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brand)}
 .eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--accent))}
 .hero{background:var(--night);color:var(--on-night);position:relative;overflow:hidden;isolation:isolate;padding-block:64px 72px}
@@ -306,7 +329,26 @@ a:hover{text-underline-offset:4px}
 @media(max-width:365px){.brand-txt{max-width:104px}.brand-txt b{font-size:1rem}}
 @media(prefers-contrast:more){:root{--muted:var(--ink);--line:var(--ink)}}
 .mais .btns{margin-top:24px}a.eyebrow{text-decoration:none}
-@media(max-width:740px){.top .nav a:not(.cta){display:none}}
+
+@media (forced-colors:active){
+ .points li::before,.points li:last-child::before{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText}
+ :focus-visible{outline:3px solid Highlight}
+}
+@media (max-height:480px){header.top{position:relative;top:auto}}
+html{scroll-padding-top:96px}
+@media(max-width:800px){
+ html{scroll-padding-top:12px}
+ .top{position:relative}
+ .top .wrap{display:grid;grid-template-columns:1fr;gap:8px;padding-block:12px}
+ .top .brand{justify-self:start}
+ .top .brand-txt{max-width:none}
+ .top .nav{display:flex;flex-wrap:wrap;gap:4px;justify-content:space-between}
+ .top .nav a,.top .nav .cta{display:flex;justify-content:center;align-items:center;min-height:44px;padding:8px 10px;font-size:.93rem}
+}
+@media(max-width:440px){
+ .top .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .top .nav a{white-space:normal;text-align:center}
+}
 """
 
 HEAD = """<!DOCTYPE html>
@@ -316,7 +358,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#061a2b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'sha256-I686LoAP+6iphA8vczLNIx76LyAyUUz8UrejzbVffDw=' 'sha256-8F4Kr+itOOqVfFDVr12S1Rwq1l8vaGHPoYVFzrfJVM8='; style-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; img-src 'self' data:; style-src 'sha256-8ZlE61HscKGf5XyqDRxMT93awHFYYJuMX9s+d+C2XoA=' 'sha256-0aTVzKcwuL+/eAa4MNUsStvqMwzDpwpZ6kMJQbt+JI0='; style-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="index, follow">
 <title>{title}</title>
@@ -407,7 +449,7 @@ def pagina_artigo(a, todos, fav, marca):
         relacionados += [x for x in todos if x is not a and x not in relacionados][:3 - len(relacionados)]
     h = HEAD.format(
         title=esc(a["titulo"] + " | Autista Empreende"), desc=esc(a["resumo"]), url=url, fav=fav,
-        ogtype="article", ogtitle=esc(a["titulo"]), site=SITE, ld=json.dumps(ld, ensure_ascii=False, indent=2),
+        ogtype="article", ogtitle=esc(a["titulo"]), site=SITE, ld=dados_jsonld(ld),
         css=CSS, marca=marca, blogcur="",
         extra='<meta property="article:published_time" content="%sT%s:00-03:00">\n' % (a["data"], a["hora"]))
     origem = ""
@@ -453,7 +495,7 @@ def pagina_indice(todos, fav, marca):
     }
     desc = "Textos da newsletter Autista Empreende, de João Carlos Bueno Abitante: autismo e carreira, contabilidade, compliance, cripto e vida."
     h = HEAD.format(title="Blog | Autista Empreende", desc=esc(desc), url=url, fav=fav, ogtype="website",
-                    ogtitle="Blog do Autista Empreende", site=SITE, ld=json.dumps(ld, ensure_ascii=False, indent=2),
+                    ogtitle="Blog do Autista Empreende", site=SITE, ld=dados_jsonld(ld),
                     css=CSS, marca=marca, blogcur=' aria-current="page"', extra="")
     chips = "".join('<a class="chip" href="#%s">%s</a>' % (k, esc(n)) for k, n in TEMAS
                     if any(a["tema"] == k for a in todos))
@@ -485,7 +527,8 @@ def main():
     pasta, raiz = sys.argv[1], sys.argv[2]
     todos = ler(pasta)
     slugs = [a["slug"] for a in todos]
-    assert len(slugs) == len(set(slugs)), "slug repetido"
+    if not slugs or not all(slugs) or len(slugs) != len(set(slugs)):
+        raise ValueError("Exportação vazia ou identificador de artigo inválido ou repetido")
     fav, marca = ativos(raiz)
     marca = re.sub(r'id="m\w"', 'id="mb"', marca).replace('href="#ma"', 'href="#mb"')
     blog = os.path.join(raiz, "blog")

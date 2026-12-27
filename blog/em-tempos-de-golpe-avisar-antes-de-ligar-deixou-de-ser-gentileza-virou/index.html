@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#061a2b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'sha256-I686LoAP+6iphA8vczLNIx76LyAyUUz8UrejzbVffDw=' 'sha256-8F4Kr+itOOqVfFDVr12S1Rwq1l8vaGHPoYVFzrfJVM8='; style-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; img-src 'self' data:; style-src 'sha256-8ZlE61HscKGf5XyqDRxMT93awHFYYJuMX9s+d+C2XoA=' 'sha256-0aTVzKcwuL+/eAa4MNUsStvqMwzDpwpZ6kMJQbt+JI0='; style-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="index, follow">
 <title>Em tempos de golpe, avisar antes de ligar deixou de ser gentileza. Virou mecanismo de antifraude. | Autista Empreende</title>
@@ -96,7 +96,7 @@ h1,h2,h3{text-wrap:balance;letter-spacing:-.025em;line-height:1.15}
 .nav a{color:var(--on-night-muted);text-decoration:none;font-size:.94rem;font-weight:600;padding:8px 13px;border-radius:999px;white-space:nowrap}
 .nav a:hover,.nav a[aria-current]{color:var(--on-night);background:rgba(255,255,255,.08)}
 .nav .cta{background:var(--accent);color:#061a2b}
-@media (max-width:640px){.nav a:not(.cta){display:none}.brand-txt small{display:none}}
+
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brand)}
 .eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--accent))}
 .hero{background:var(--night);color:var(--on-night);position:relative;overflow:hidden;isolation:isolate;padding-block:64px 72px}
@@ -179,7 +179,26 @@ a:hover{text-underline-offset:4px}
 @media(max-width:365px){.brand-txt{max-width:104px}.brand-txt b{font-size:1rem}}
 @media(prefers-contrast:more){:root{--muted:var(--ink);--line:var(--ink)}}
 .mais .btns{margin-top:24px}a.eyebrow{text-decoration:none}
-@media(max-width:740px){.top .nav a:not(.cta){display:none}}
+
+@media (forced-colors:active){
+ .points li::before,.points li:last-child::before{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText}
+ :focus-visible{outline:3px solid Highlight}
+}
+@media (max-height:480px){header.top{position:relative;top:auto}}
+html{scroll-padding-top:96px}
+@media(max-width:800px){
+ html{scroll-padding-top:12px}
+ .top{position:relative}
+ .top .wrap{display:grid;grid-template-columns:1fr;gap:8px;padding-block:12px}
+ .top .brand{justify-self:start}
+ .top .brand-txt{max-width:none}
+ .top .nav{display:flex;flex-wrap:wrap;gap:4px;justify-content:space-between}
+ .top .nav a,.top .nav .cta{display:flex;justify-content:center;align-items:center;min-height:44px;padding:8px 10px;font-size:.93rem}
+}
+@media(max-width:440px){
+ .top .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .top .nav a{white-space:normal;text-align:center}
+}
 </style>
 </head>
 <body>

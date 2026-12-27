@@ -16,7 +16,7 @@ RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^blog/.+ /blog/ [L,R=301]
 
 <IfModule mod_headers.c>
-  Header always set Content-Security-Policy "default-src 'none'; img-src 'self' data:; style-src 'sha256-I686LoAP+6iphA8vczLNIx76LyAyUUz8UrejzbVffDw=' 'sha256-8F4Kr+itOOqVfFDVr12S1Rwq1l8vaGHPoYVFzrfJVM8='; style-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'none'; img-src 'self' data:; style-src 'sha256-8ZlE61HscKGf5XyqDRxMT93awHFYYJuMX9s+d+C2XoA=' 'sha256-0aTVzKcwuL+/eAa4MNUsStvqMwzDpwpZ6kMJQbt+JI0='; style-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
   Header always set Referrer-Policy "no-referrer"
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "DENY"
@@ -29,6 +29,6 @@ RewriteRule ^blog/.+ /blog/ [L,R=301]
 
 <IfModule mod_expires.c>
   ExpiresActive On
-  ExpiresByType text/html "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
   ExpiresByType image/png "access plus 30 days"
 </IfModule>
