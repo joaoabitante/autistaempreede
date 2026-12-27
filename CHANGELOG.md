@@ -4,6 +4,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não publicado]
 
+## [3.0.0] — 2026-12-27
+
+- Restringe o acesso aos arquivos internos da hospedagem e à cópia antiga aninhada.
+
 ### Auditoria local
 - Mantém a navegação completa do blog em telas estreitas e deixa margem nos destinos de teclado.
 - Usa WebP na foto do autor, com carregamento tardio. Revalida HTML para manter estilos e CSP sincronizados.
