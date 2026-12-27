@@ -7,7 +7,7 @@ Site da iniciativa **Autista Empreende**, de João Carlos Bueno Abitante
 (canonical, OpenGraph e sitemap já apontam para ele).
 
 Página única, autocontida: HTML + CSS, **sem JavaScript**, sem fonte web, sem CDN,
-sem analytics. O CSP bloqueia qualquer requisição de rede em runtime.
+sem analytics. A página não inicia conexões externas. A diretiva connect-src permite somente o caminho HTTPS do robots.txt oficial para a leitura por ferramentas de auditoria.
 
 ## Arquivos
 - `index.html` — o site inteiro.
