@@ -205,7 +205,7 @@ def ler(pasta):
 
 def ativos(raiz):
     s = open(os.path.join(raiz, "index.html"), encoding="utf-8").read()
-    fav = re.search(r'<link rel="icon" href="([^"]+)"', s).group(1)
+    fav = "\n".join(re.findall(r'<link rel="(?:icon|apple-touch-icon)"[^>]*>', s))
     marca = re.search(r'<span class="brand-mark">(<svg.*?</svg>)</span>', s, re.S).group(1)
     return fav, marca
 
@@ -365,7 +365,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="description" content="{desc}">
 <meta name="author" content="João Carlos Bueno Abitante">
 <link rel="canonical" href="{url}">
-<link rel="icon" href="{fav}">
+{fav}
 <meta property="og:type" content="{ogtype}">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Autista Empreende">
