@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 · Interface
+
+- Cores sólidas, revisão de legibilidade e orientação inicial para a tarefa principal.
+
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não publicado]
