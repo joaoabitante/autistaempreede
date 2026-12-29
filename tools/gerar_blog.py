@@ -372,12 +372,18 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:title" content="{ogtitle}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{site}/og-image.png">
+<meta property="og:image" content="{site}/og-image.png?v=8f026921dd">
+<meta property="og:image:secure_url" content="{site}/og-image.png?v=8f026921dd">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Autista Empreende. Empreender no seu ritmo. Mesa com computador e uma janela iluminada.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{site}/og-image.png?v=8f026921dd">
+<meta name="twitter:image:alt" content="Autista Empreende. Empreender no seu ritmo. Mesa com computador e uma janela iluminada.">
 <meta name="twitter:site" content="@libertcontador">
 <meta name="twitter:title" content="{ogtitle}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{site}/og-image.png">
 {extra}<script type="application/ld+json">
 {ld}
 </script>
