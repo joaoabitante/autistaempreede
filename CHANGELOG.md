@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 · Atualização editorial
+
+- Acrescenta ao artigo sobre reforma tributária a nota datada sobre a cobrança de IBS e CBS a partir de março de 2027, com fonte oficial. Preserva a publicação original e a nota nas próximas regenerações do blog.
+
 ## 2026-12-29 · Documentação interna
 
 - O `AGENTS.md` orienta a distinguir resultados verificados, hipóteses e pendências nas respostas ao usuário.

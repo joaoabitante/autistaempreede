@@ -455,6 +455,24 @@ def links_descritivos(corpo):
     return re.sub(r'(<a href="([^"]+)"[^>]*>)(.*?)</a>', trocar, corpo, flags=re.S)
 
 
+# Notas editoriais do site, preservadas ao importar novamente o LinkedIn.
+NOTAS_EDITORIAIS = {
+    "a-reforma-tributaria-e-o-elo-indispensavel-por-que-o-contador-sera-o": (
+        "2026-12-30",
+        '<p><strong>Atualização editorial de 30 de dezembro de 2026:</strong> '
+        'o calendário citado na publicação original mudou. PIS/Cofins permanecem '
+        'em janeiro e fevereiro de 2027. A incidência e a cobrança de IBS e CBS '
+        'começam em 1º de março de 2027. As obrigações de emissão e destaque nos '
+        'documentos fiscais seguem cronograma próprio; até 28 de fevereiro, '
+        'o destaque de IBS e CBS continua em caráter de teste, sem recolhimento. '
+        'Fonte: <a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/'
+        'comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs" '
+        'target="_blank" rel="noopener noreferrer">comunicado conjunto da Receita Federal e do CGIBS, '
+        'de 24 de dezembro de 2026</a>.</p>',
+    ),
+}
+
+
 def pagina_artigo(a, todos, fav, marca):
     url = "%s/blog/%s/" % (SITE, a["slug"])
     tema = dict(TEMAS)[a["tema"]]
@@ -475,6 +493,9 @@ def pagina_artigo(a, todos, fav, marca):
                       "logo": {"@type": "ImageObject", "url": SITE + "/logo.svg"}},
         "isPartOf": {"@type": "Blog", "name": "Blog do Autista Empreende", "url": SITE + "/blog/"},
     }
+    nota = NOTAS_EDITORIAIS.get(a["slug"])
+    if nota:
+        ld["dateModified"] = nota[0]
     if a["linkedin"]:
         ld["sameAs"] = a["linkedin"]
     relacionados = [x for x in todos if x["tema"] == a["tema"] and x is not a][:3]
@@ -511,7 +532,7 @@ def pagina_artigo(a, todos, fav, marca):
     <div class="btns"><a class="btn" href="/blog/">Ver todos os artigos</a></div>
   </section>
 </main>
-""" % (a["tema"], esc(tema), esc(a["titulo"]), a["data"], data_br(a["data"]), a["minutos"], links_descritivos(a["corpo"]), origem,
+""" % (a["tema"], esc(tema), esc(a["titulo"]), a["data"], data_br(a["data"]), a["minutos"], (nota[1] + "\n" if nota else "") + links_descritivos(a["corpo"]), origem,
        "".join(card(x) for x in relacionados))
     return h + corpo + FOOT
 
