@@ -71,3 +71,64 @@ async function refresh(){
 }
 refresh();
 setInterval(refresh,3600000);
+
+function setupHighlights(){
+ const slides=document.querySelector('.slides');
+ const first=slides.querySelector('.feature');
+ const picks=[
+  ['lCXnSQmoUJQ',first.querySelector('strong').textContent,first.querySelector('h2').textContent,first.querySelector('p').textContent],
+  ['c9dvhRGzrSA','Empreendedorismo','Empreender com propósito','O que motiva alguém a começar um negócio? João Carlos fala sobre o sentido que encontra em empreender.'],
+  ['YfV_B0aMDvc','Tecnologia e IA','Criando um jogo com IA','Acompanhe João Carlos na criação de um jogo com “vibe coding”, uma forma de programar que usa instruções em linguagem natural.'],
+  ['00CHOBa59YU','Jogos e interesses','Meu amor pelo Pokémon TCG','João Carlos conta por que o jogo de cartas Pokémon ocupa um lugar especial na sua vida.'],
+  ['jZmqvb82FZc','Projetos do canal','Conquistas de 2026 e planos para 2027','Uma retrospectiva dos projetos de João Carlos em 2026 e uma conversa sobre o que vem a seguir.']
+ ];
+ let active=0;
+ const steps=$('steps');
+ function select(index){
+  active=(index+picks.length)%picks.length;
+  [...slides.children].forEach((slide,i)=>{
+   slide.classList.toggle('inactive',i!==active);
+   slide.inert=i!==active;
+   steps.children[i].setAttribute('aria-pressed',String(i===active));
+  });
+  const img=slides.children[active].querySelector('img');
+  if(img.dataset.src){
+   img.src=img.dataset.src;
+   delete img.dataset.src;
+  }
+  $('selection').textContent=(active+1)+' de '+picks.length+' — '+picks[active][2];
+ }
+ picks.forEach(([id,theme,title,description],i)=>{
+  const slide=i===0?first:first.cloneNode(true);
+  if(i){
+   const img=slide.querySelector('img');
+   img.alt='';
+   img.dataset.src='/videos/capa.php?id='+id;
+   img.addEventListener('error',()=>{img.src='/videos/home-office.svg'},{once:true});
+   slide.querySelector('strong').textContent=theme;
+   slide.querySelector('h2').textContent=title;
+   slide.querySelector('p').textContent=description;
+   slide.querySelector('.watch span').textContent=initial.find(row=>row[0]===id)?.[2]||'';
+   slide.querySelectorAll('a').forEach(a=>a.href='https://www.youtube.com/watch?v='+id);
+   slide.querySelector('.feature-link').setAttribute('aria-label','Assistir no YouTube: '+title);
+   slides.append(slide);
+  }
+  const step=document.createElement('button');
+  step.type='button';
+  step.setAttribute('aria-label',(i+1)+' de '+picks.length+' — '+title);
+  step.onclick=()=>select(i);
+  steps.append(step);
+ });
+ $('prev').onclick=()=>select(active-1);
+ $('next').onclick=()=>select(active+1);
+ steps.onkeydown=event=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+  event.preventDefault();
+  const index=[...steps.children].indexOf(event.target);
+  select(event.key==='Home'?0:event.key==='End'?picks.length-1:index+(event.key==='ArrowRight'?1:-1));
+  steps.children[active].focus();
+ };
+ select(0);
+ document.querySelector('.controls').hidden=false;
+}
+setupHighlights();
