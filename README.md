@@ -9,6 +9,9 @@ Site da iniciativa **Autista Empreende**, de João Carlos Bueno Abitante
 Página única, autocontida: HTML + CSS, **sem JavaScript**, sem fonte web, sem CDN,
 sem analytics. A página não inicia conexões externas. A diretiva connect-src permite somente o caminho HTTPS do robots.txt oficial para a leitura por ferramentas de auditoria.
 
+## Autista Empreende TV
+A página inicial continua sem JavaScript. A seção /videos/ usa JS local para busca, filtros e consulta ao próprio domínio. Publicar também a pasta videos/ inteira, inclusive o .htaccess interno e dados.php (PHP 8 com cURL). Na Vercel, a rota equivalente aponta para api/videos.js. A função consulta os metadados públicos do YouTube, sem repassar dados do visitante. A lista inicial em tv.js atende falhas de conexão. Em ambas as hospedagens, validar a página e /videos/dados.php após a publicação. Não enviar api/ à Hostinger.
+
 ## Arquivos
 - `index.html` — o site inteiro.
 - `og-image.png` — imagem de compartilhamento (1200×630).

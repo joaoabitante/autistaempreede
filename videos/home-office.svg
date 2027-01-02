@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450" fill="#07192a">
+<defs>
+ <pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path stroke="#07192a" stroke-width="2" d="M0 0V5"/></pattern>
+ <pattern id="windows" width="18" height="22" patternUnits="userSpaceOnUse"><path fill="#86dafa" d="M2 2h10v15H2z"/></pattern>
+ <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2"/></pattern>
+</defs>
+<path fill="#86dafa" d="M0 0H720V450H0Z"/>
+<circle cx="432" cy="97" r="151" fill="url(#dots)"/>
+<circle cx="432" cy="97" r="83" fill="#fff9df"/>
+<path fill="url(#lines)" d="M0 0h152L0 155ZM207 0h76L0 285v-74Z"/>
+<path d="M284 320V157h65v-29h55v50h62V76h20V49h49v30h16v101h25v-65h78v88h16V94h50v226Z"/>
+<path fill="url(#windows)" d="M292 320V165h60v-29h45v53h77V88h66v104h45v-67h61v89h34V105h40v215Z"/>
+<path d="M568 0h15v326h-15zM0 284h720v16H0zM0 313h720v5H0zM0 370h720v80H0z"/>
+<path fill="url(#lines)" d="M0 322h720v47H0z"/>
+<g stroke="#07192a" stroke-width="6" fill="#86dafa">
+<path d="M90 300Q67 205 125 141M93 255Q73 198 23 161M91 285Q119 220 165 206" fill="none"/>
+<path fill="#07192a" d="M97 200Q76 131 157 76Q168 163 97 200ZM72 221Q13 221 7 148Q66 153 72 221ZM109 253Q110 187 188 190Q168 247 109 253Z"/>
+<path d="M29 286h125l-18 87H49Z"/><path fill="url(#lines)" d="M66 288h88l-18 85H86Z"/>
+<rect x="201" y="112" width="332" height="242" rx="16" stroke="#86dafa" stroke-width="8" fill="#07192a"/>
+<rect x="218" y="129" width="298" height="201" rx="4" fill="#fff9df"/>
+<path d="M218 160h298M201 351h332l50 42H151Z"/>
+<path fill="url(#lines)" d="M244 360h246l13 13H231z"/>
+<path d="M151 393h432l-10 12H163Z"/>
+<path d="M653 311q56 -13 42 23q-7 12 -42 13M589 300h75v51q0 22 -20 22h-35q-20 0 -20 -22Z"/>
+</g>
+<circle cx="367" cy="246" r="69" fill="url(#dots)"/>
+<circle cx="367" cy="246" r="53"/>
+<path fill="#86dafa" d="M352 218l45 28 -45 28Z"/>
+<path d="M235 142h7v7h-7zM249 142h7v7h-7zM263 142h7v7h-7z"/>
+<path stroke="#86dafa" stroke-width="2" d="M0 417H310M540 431h180M35 390h72"/>
+</svg>

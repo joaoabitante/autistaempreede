@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 · Autista Empreende TV
+
+Acervo em /videos/ com pesquisa local, filtros, ordenação, destaque e cópia inicial de 89 vídeos. A Vercel consulta a playlist e o feed do canal. A Hostinger mantém cache local por uma hora.
+
 ## 2026-12-30 · Atualização editorial
 
 - Acrescenta ao artigo sobre reforma tributária a nota datada sobre a cobrança de IBS e CBS a partir de março de 2027, com fonte oficial. Preserva a publicação original e a nota nas próximas regenerações do blog.
