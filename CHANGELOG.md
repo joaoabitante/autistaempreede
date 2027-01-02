@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 · Miniaturas do canal
+
+O acervo mostra a imagem de cada publicação em 16:9 e a duração no canto inferior. As imagens são solicitadas pelo servidor e carregadas conforme a rolagem.
+
 ## 2027-01-01 · Autista Empreende TV
 
 Acervo em /videos/ com pesquisa local, filtros, ordenação, destaque e cópia inicial de 89 vídeos. A Vercel consulta a playlist e o feed do canal. A Hostinger mantém cache local por uma hora.

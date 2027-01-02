@@ -32,7 +32,10 @@ function render(){
  $('grid').replaceChildren()
  for(const [id,t,d,tags] of list.slice(0,limit)){
  const card=document.createElement('a');card.className='card';card.href='https://www.youtube.com/watch?v='+id;card.target='_blank';card.rel='noopener'
- card.innerHTML='<div class="meta"><span></span><time></time></div><h3></h3><span class="play">▶ Assistir no YouTube ↗</span>';
+ card.innerHTML='<div class="thumb"><img alt="" loading="lazy" decoding="async" width="480" height="360"><time></time></div><div class="meta"><span></span></div><h3></h3>';
+ const image=card.querySelector('img');
+ image.addEventListener('error',()=>{image.src='/videos/home-office.svg'},{once:true});
+ image.src='/videos/capa.php?id='+encodeURIComponent(id);
  card.rel='noopener noreferrer';
  card.querySelector('.meta span').textContent=tags[0]||'Autista Empreende TV';
  card.querySelector('time').textContent=d;

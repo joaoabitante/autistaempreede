@@ -10,7 +10,7 @@ Página única, autocontida: HTML + CSS, **sem JavaScript**, sem fonte web, sem 
 sem analytics. A página não inicia conexões externas. A diretiva connect-src permite somente o caminho HTTPS do robots.txt oficial para a leitura por ferramentas de auditoria.
 
 ## Autista Empreende TV
-A página inicial continua sem JavaScript. A seção /videos/ usa JS local para busca, filtros e consulta ao próprio domínio. Publicar também a pasta videos/ inteira, inclusive o .htaccess interno e dados.php (PHP 8 com cURL). Na Vercel, a rota equivalente aponta para api/videos.js. A função consulta os metadados públicos do YouTube, sem repassar dados do visitante. A lista inicial em tv.js atende falhas de conexão. Em ambas as hospedagens, validar a página e /videos/dados.php após a publicação. Não enviar api/ à Hostinger.
+A página inicial continua sem JavaScript. A seção /videos/ usa JS local para busca, filtros e consulta ao próprio domínio. Publicar também a pasta videos/ inteira, inclusive o .htaccess interno e os arquivos dados.php e capa.php (PHP 8 com cURL). Na Vercel, a rota equivalente aponta para api/videos.js. As miniaturas passam por capa.php ou api/capa.js, sem enviar dados do visitante ao YouTube. A função consulta os metadados públicos do YouTube, sem repassar dados do visitante. A lista inicial em tv.js atende falhas de conexão. Em ambas as hospedagens, validar a página e /videos/dados.php após a publicação. Não enviar api/ à Hostinger.
 
 ## Arquivos
 - `index.html` — o site inteiro.
